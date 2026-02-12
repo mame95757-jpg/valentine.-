@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+    margin:0;
+    min-height:100vh;
+    background: linear-gradient(135deg,#ffd6e8,#ffc2e0);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family: Arial, sans-serif;
+    text-align:center;
+}
+.container{
+    width:100%;
+    max-width:420px;
+    padding:20px;
+}
+#name{
+    font-size:42px;
+    font-weight:900;
+    color:#e6005c;
+    margin-bottom:15px;
+}
+#question{
+    font-size:28px;
+    font-weight:bold;
+    color:#660033;
+    margin-bottom:20px;
+    transition:0.3s;
+}
+#sticker{
+    width:100%;
+    max-width:350px;
+    border-radius:20px;
+    margin-bottom:25px;
+}
+.buttons{
+    position:relative;
+    height:120px;
+}
+button{
+    padding:12px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    transition:0.3s;
+}
+#yes{
+    background:#ff4d6d;
+    color:white;
+    margin-right:15px;
+}
+#no{
+    background:white;
+    color:#ff4d6d;
+    position:absolute;
+    left:60%;
+    top:0;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<div id="name">❤️</div>
+<div id="question">خالد، بدك تكون الفالنتاين تبعي؟ 🙈</div>
+
+<img id="sticker"
+src="https://media.giphy.com/media/1hqb8LwPS2xCNCpWH8/giphy.gif">
+
+<div class="buttons">
+    <button id="yes">Yes 😍</button>
+    <button id="no">No 😈</button>
+</div>
+</div>
+
+<script>
+const noBtn=document.getElementById("no");
+const yesBtn=document.getElementById("yes");
+const q=document.getElementById("question");
+const sticker=document.getElementById("sticker");
+
+const lines=[
+ "عنجد لا؟ 😳",
+ "فكّر منيح طيب 😓",
+ "لااا قلبي 💔",
+ "رح أزعل 🥺",
+ "آخر فرصة 😈",
+ "خلص هيني بستسلم 🥺"
+];
+
+const stickers=[
+ "https://media.giphy.com/media/OHRF8LZis06OiPDJby/giphy.gif",
+ "https://media.giphy.com/media/q1R1ZiUskINVOn6bz3/giphy.gif",
+ "https://media.giphy.com/media/9b1td0BuevdIHCTehM/giphy.gif",
+ "https://media.giphy.com/media/Tga4sDdqQGONpPeNsS/giphy.gif",
+ "https://media.giphy.com/media/l46C4El0HnPLcoFVK/giphy.gif",
+ "https://media.giphy.com/media/GMFBKe16h9Tgs1ITRo/giphy.gif"
+];
+
+let count=0;
+
+function moveNo(){
+    if(count >= 6){
+        noBtn.style.display="none";
+        return;
+    }
+    const x=Math.random()*200;
+    const y=Math.random()*60;
+    noBtn.style.left=x+"px";
+    noBtn.style.top=y+"px";
+    q.textContent=lines[count];
+    sticker.src=stickers[count];
+    count++;
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+
+noBtn.addEventListener("touchstart", function(e){
+    e.preventDefault();
+    moveNo();
+});
+
+yesBtn.addEventListener("click",()=>{
+    q.textContent="دودي 🥰 كنت حاسه انك رح توافق بسرعه يا أحلى اشي بالدنيا ورح اضل معك للأبد 🤭 بحبك";
+    sticker.src="https://media.giphy.com/media/qFmdpUKAFZ6rMobzzu/giphy.gif";
+    noBtn.style.display="none";
+    yesBtn.style.display="none";
+});
+</script>
+
+</body>
+</html>
